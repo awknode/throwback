@@ -218,8 +218,8 @@ fn orig_strip(ui: &mut egui::Ui, setter: &ParamSetter, skin: &mut Skin, p: &TbPa
     let ky = 30.0;
     let kx = |i: usize| 446.0 + i as f32 * 66.0;
     skin.knob(ui, setter, at(kx(0), ky), 14.0, "DRIVE", &p.o_drive, false, false, par);
-    skin.knob(ui, setter, at(kx(1), ky), 14.0, "LOW CUT", &p.o_lc, false, false, par);
-    skin.knob(ui, setter, at(kx(2), ky), 14.0, "HIGH CUT", &p.o_hc, false, false, par);
+    skin.knob(ui, setter, at(kx(1), ky), 14.0, "LO CUT", &p.o_lc, false, false, par);
+    skin.knob(ui, setter, at(kx(2), ky), 14.0, "HI CUT", &p.o_hc, false, false, par);
     skin.knob(ui, setter, at(kx(3), ky), 14.0, "WIDTH", &p.o_width, false, false, par);
     skin.knob(ui, setter, at(kx(4), ky), 14.0, "PAN", &p.o_pan, false, true, par);
     skin.knob(ui, setter, at(kx(5), ky), 14.0, "OUTPUT", &p.o_out, false, false, par);
@@ -573,8 +573,8 @@ fn lane_strip(ui: &mut egui::Ui, setter: &ParamSetter, skin: &mut Skin, p: &TbPa
     skin.knob(ui, setter, at(kx(4), ky), 16.0, "MOD", &l.modu, false, false, off);
     skin.knob(ui, setter, at(kx(5), ky), 16.0, "DRIVE", &l.drive, false, false, off);
     skin.knob(ui, setter, at(kx(6), ky), 16.0, "DIFFUSE", &l.diff, false, false, off);
-    skin.knob(ui, setter, at(kx(7), ky), 16.0, "LOW CUT", &l.lc, false, false, off);
-    skin.knob(ui, setter, at(kx(8), ky), 16.0, "HIGH CUT", &l.hc, false, false, off);
+    skin.knob(ui, setter, at(kx(7), ky), 16.0, "LO CUT", &l.lc, false, false, off);
+    skin.knob(ui, setter, at(kx(8), ky), 16.0, "HI CUT", &l.hc, false, false, off);
     skin.knob(ui, setter, at(kx(9), ky), 16.0, "WIDTH", &l.width, false, false, off);
     skin.knob(ui, setter, at(kx(10), ky), 16.0, "PAN", &l.pan, false, true, off);
     skin.knob(ui, setter, at(838.0, 52.0), 22.0, "OUTPUT", &l.out, true, false, off);
@@ -668,7 +668,7 @@ fn detail(ui: &mut egui::Ui, setter: &ParamSetter, p: &TbParams, tr: &[Train; 2]
         }
         1 => {
             lab(&painter, at(30.0, 651.0), "STYLE");
-            choice_row(ui, setter, skin, at(96.0, 640.0), 96.0, &STYLES, &l.style, "style");
+            choice_row(ui, setter, skin, at(96.0, 640.0), 84.0, &STYLES, &l.style, "style"); // ends x=540, clear of the graph
             lab(&painter, at(30.0, 689.0), "TIME");
             if let Some(i) = chips(ui, skin, at(96.0, 678.0), 110.0, 22.0, 6.0, &["SYNC TO HOST", "FREE (ms)"], if l.sync.value() { 0 } else { 1 }, "syncsel") {
                 set_b(setter, &l.sync, i == 0);
@@ -680,7 +680,7 @@ fn detail(ui: &mut egui::Ui, setter: &ParamSetter, p: &TbParams, tr: &[Train; 2]
             skin.knob(ui, setter, at(382.0, 750.0), 18.0, "FEEL", &l.feel, false, true, false);
             skin.knob(ui, setter, at(486.0, 750.0), 18.0, "GLIDE", &l.glide, false, false, b.tchange == 2);
             lab(&painter, at(30.0, 839.0), "WHEN TIME CHANGES");
-            choice_row(ui, setter, skin, at(176.0, 828.0), 100.0, &TCHANGE, &l.tchange, "tch");
+            choice_row(ui, setter, skin, at(196.0, 828.0), 100.0, &TCHANGE, &l.tchange, "tch");
             // first bar screen
             let sr_ = rc(600.0, 638.0, 288.0, 256.0);
             let (c, pal) = skin.screen(&painter, sr_);
@@ -773,9 +773,9 @@ fn detail(ui: &mut egui::Ui, setter: &ParamSetter, p: &TbParams, tr: &[Train; 2]
         }
         3 => {
             lab(&painter, at(30.0, 651.0), "SHAPE");
-            choice_row(ui, setter, skin, at(96.0, 640.0), 88.0, &MOD_SHAPES, &l.mshape, "msh");
+            choice_row(ui, setter, skin, at(124.0, 640.0), 78.0, &MOD_SHAPES, &l.mshape, "msh"); // ends x=538, clear of the graph at 560
             lab(&painter, at(30.0, 689.0), "MODULATES");
-            choice_row(ui, setter, skin, at(96.0, 678.0), 88.0, &MOD_TARGETS, &l.mtgt, "mtg");
+            choice_row(ui, setter, skin, at(124.0, 678.0), 78.0, &MOD_TARGETS, &l.mtgt, "mtg"); // clear of the MODULATES label
             skin.knob(ui, setter, at(70.0, 760.0), 18.0, "RATE", &l.mrate, false, false, false);
             skin.knob(ui, setter, at(190.0, 760.0), 18.0, "STEREO PHASE", &l.mphase, false, false, false);
             skin.knob(ui, setter, at(310.0, 760.0), 18.0, "ENV SENS", &l.menv, false, false, l.mshape.value() != 4);
@@ -929,12 +929,12 @@ fn detail(ui: &mut egui::Ui, setter: &ParamSetter, p: &TbParams, tr: &[Train; 2]
         }
         6 => {
             lab(&painter, at(30.0, 651.0), "LISTENS TO");
-            choice_row(ui, setter, skin, at(96.0, 640.0), 110.0, &HEARS, &l.hears, "hr");
+            choice_row(ui, setter, skin, at(124.0, 640.0), 110.0, &HEARS, &l.hears, "hr"); // clear of the LISTENS TO label
             skin.knob(ui, setter, at(70.0, 746.0), 18.0, "AMOUNT", &l.damt, false, false, false);
             skin.knob(ui, setter, at(190.0, 746.0), 18.0, "THRESHOLD", &l.dthr, false, false, false);
             skin.knob(ui, setter, at(310.0, 746.0), 18.0, "ATTACK", &l.datt, false, false, false);
             skin.knob(ui, setter, at(430.0, 746.0), 18.0, "RELEASE", &l.drel, false, false, false);
-            note("The repeats duck while the vocal sings and come back in the gaps.", 30.0, 842.0, soft);
+            note("OFF by default. Raise AMOUNT to duck the repeats under the input.", 30.0, 842.0, soft);
             if l.hears.value() == 1 {
                 note("SIDECHAIN: route a track into ThrowBack's sidechain input in FL.", 30.0, 862.0, DIMT);
             }
@@ -1156,13 +1156,18 @@ mod tests {
         let setter = ParamSetter::new(&mock);
         let mut st = new_state();
         let mut texs = HashMap::new();
-        let mut last = None;
-        for f in 0..4 {
-            last = Some(ctx.run_ui(raw(f, vec![]), |c| frame(c, &setter, &mut st, &p, &sh)));
-            if f < 3 {
-                apply_delta(&mut texs, last.as_ref().unwrap());
+        // main view, plus the MOD (3) and DUCK (6) tabs: label/chip overlap checks
+        for (k, tab) in [0usize, 1, 2, 3, 4, 5, 6, 7].into_iter().enumerate() {
+            st.tab = tab;
+            let mut last = None;
+            for f in 0..4 {
+                last = Some(ctx.run_ui(raw(k * 4 + f, vec![]), |c| frame(c, &setter, &mut st, &p, &sh)));
+                if f < 3 {
+                    apply_delta(&mut texs, last.as_ref().unwrap());
+                }
             }
+            let name = if tab == 0 { "tb0".to_string() } else { format!("tb-tab{tab}") };
+            render(&ctx, last.unwrap(), &mut texs, &format!("{}/{name}.rgb", dir));
         }
-        render(&ctx, last.unwrap(), &mut texs, &format!("{}/tb0.rgb", dir));
     }
 }

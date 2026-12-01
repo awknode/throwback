@@ -132,6 +132,9 @@ fn every_type_and_style_dies_away() {
             tb.tweak = Some(Box::new(move |_, b| {
                 b.style = style;
                 b.t = b.t.min(0.4 * SR);
+                // the pre-0.3.1 lane filter defaults: lanes now ship full range (filters off)
+                b.lc = 150.0;
+                b.hc = 6000.0;
             }));
             let p = tb.params_arc();
             // RHYTHM loops once per bar (1.7 s here), so it gets less feedback
